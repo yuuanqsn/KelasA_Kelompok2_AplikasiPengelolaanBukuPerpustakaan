@@ -1,6 +1,3 @@
-# ==========================================
-# CLASS MENU CONSOLE (antarmuka pengguna)
-# ==========================================
 from buku import Buku
 from perpustakaan import Perpustakaan
 
@@ -9,7 +6,6 @@ class MenuConsole:
     def __init__(self, perpustakaan: Perpustakaan):
         self.__perpustakaan = perpustakaan
 
-    # ---------- method private ----------
     def __input_data_buku(self) -> Buku:
         kode = input("Masukkan Kode Buku : ").strip()
         if kode == "":
@@ -120,3 +116,22 @@ class MenuConsole:
             self.__tampilkan_pesan("[V] Data buku berhasil diperbarui.")
         else:
             self.__tampilkan_pesan("[X] Data buku gagal diperbarui.")
+
+    def jalankan(self):
+        while True:
+            self.tampilkan_menu()
+            pilihan = input("Pilih menu (0-4): ").strip()
+
+            if pilihan == "1":
+                self.menu_tambah()
+            elif pilihan == "2":
+                self.menu_cari()
+            elif pilihan == "3":
+                self.menu_hapus()
+            elif pilihan == "4":
+                self.menu_perbarui()
+            elif pilihan == "0":
+                print("\nTerima kasih telah menggunakan Aplikasi Perpustakaan.")
+                break
+            else:
+                self.__tampilkan_pesan("\n[X] Pilihan menu tidak valid!")
