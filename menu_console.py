@@ -38,3 +38,85 @@ class MenuConsole:
 
     def __tampilkan_pesan(self, pesan: str):
         print(pesan)
+
+    def tampilkan_menu(self):
+        print("\n==============================================")
+        print("     APLIKASI PENGELOLAAN BUKU PERPUSTAKAAN   ")
+        print("==============================================")
+        print("1. Tambah Data Buku")
+        print("2. Cari Data Buku")
+        print("3. Hapus Data Buku")
+        print("4. Perbarui Data Buku")
+        print("0. Keluar")
+        print("==============================================")
+
+    def menu_tambah(self):
+        print("\n--- Tambah Data Buku ---")
+        buku = self.__input_data_buku()
+        if buku is None:
+            return
+        if self.__perpustakaan.tambah_buku(buku):
+            self.__tampilkan_pesan("[V] Data buku berhasil ditambahkan.")
+        else:
+            self.__tampilkan_pesan("[X] Data buku gagal ditambahkan.")
+
+    def menu_cari(self):
+        print("\n--- Cari Data Buku ---")
+        kode = input("Masukkan Kode Buku: ").strip()
+        buku = self.__perpustakaan.cari_buku(kode)
+        if buku is not None:
+            buku.tampilkan_info()
+        else:
+            self.__tampilkan_pesan("[X] Data buku tidak ditemukan.")
+
+    def menu_hapus(self):
+        print("\n--- Hapus Data Buku ---")
+        kode = input("Masukkan Kode Buku: ").strip()
+        buku = self.__perpustakaan.cari_buku(kode)
+        if buku is None:
+            self.__tampilkan_pesan("[X] Data buku tidak ditemukan.")
+            return
+
+        buku.tampilkan_info()
+        if not self.__konfirmasi("Yakin ingin menghapus buku ini?"):
+            self.__tampilkan_pesan("[!] Penghapusan dibatalkan.")
+            return
+
+        if self.__perpustakaan.hapus_buku(kode):
+            self.__tampilkan_pesan("[V] Data buku berhasil dihapus.")
+        else:
+            self.__tampilkan_pesan("[X] Data buku gagal dihapus.")
+
+    def menu_perbarui(self):
+        print("\n--- Perbarui Data Buku ---")
+        kode = input("Masukkan Kode Buku: ").strip()
+        buku = self.__perpustakaan.cari_buku(kode)
+        if buku is None:
+            self.__tampilkan_pesan("[X] Data buku tidak ditemukan.")
+            return
+
+        buku.tampilkan_info()
+        print("(Kosongkan input jika tidak ingin mengubah)")
+        judul = input(f"Judul Baru ({buku.get_judul()}): ").strip() or buku.get_judul()
+        penulis = input(f"Penulis Baru ({buku.get_penulis()}): ").strip() or buku.get_penulis()
+        penerbit = input(f"Penerbit Baru ({buku.get_penerbit()}): ").strip() or buku.get_penerbit()
+        tahun = input(f"Tahun Baru ({buku.get_tahun_terbit()}): ").strip()
+
+        if tahun == "":
+            tahun = buku.get_tahun_terbit()
+        elif tahun.isdigit():
+            tahun = int(tahun)
+        else:
+            self.__tampilkan_pesan("[X] Tahun harus berupa angka!")
+            return
+
+        data_baru = {
+            "judul": judul,
+            "penulis": penulis,
+            "penerbit": penerbit,
+            "tahun_terbit": tahun,
+        }
+        if self.__perpustakaan.perbarui_buku(kode, data_baru):
+            self.__tampilkan_pesan("[V] Data buku berhasil diperbarui.")
+        else:
+            self.__tampilkan_pesan("[X] Data buku gagal diperbarui.")
