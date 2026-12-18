@@ -6,3 +6,18 @@ class Buku:
         self.__penulis = penulis
         self.__penerbit = penerbit
         self.__tahun_terbit = tahun_terbit
+
+    def get_kode_buku(self) -> str:
+        return self.__kode_buku
+
+    def get_judul(self) -> str:
+        return self.__judul
+
+    def get_penulis(self) -> str:
+        return self.__penulis
+
+    def get_penerbit(self) -> str:
+        return self.__penerbit
+
+    def get_tahun_terbit(self) -> int:
+        return self.__tahun_terbit
