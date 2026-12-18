@@ -21,3 +21,22 @@ class Buku:
 
     def get_tahun_terbit(self) -> int:
         return self.__tahun_terbit
+
+    def tampilkan_info(self):
+           print("Kode Buku :", self.__kode_buku)
+           print("Judul     :", self.__judul)
+           print("Penulis   :", self.__penulis)
+           print("Penerbit  :", self.__penerbit)
+           print("Tahun     :", self.__tahun_terbit)
+   
+    def perbarui_atribut(self, judul: str, penulis: str, penerbit: str, tahun_terbit: int):
+           """Memperbarui seluruh atribut buku kecuali kode buku."""
+           self.__judul = judul
+           self.__penulis = penulis
+           self.__penerbit = penerbit
+           self.__tahun_terbit = tahun_terbit
+   
+    def ke_tuple(self) -> tuple:
+           """Mengubah objek Buku menjadi tuple untuk query INSERT ke database."""
+           return (self.__kode_buku, self.__judul, self.__penulis, self.__penerbit, self.__tahun_terbit)
+   
