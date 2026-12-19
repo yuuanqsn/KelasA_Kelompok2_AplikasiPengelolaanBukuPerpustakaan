@@ -1,4 +1,11 @@
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Muat kredensial dari file .env di folder proyek. Environment variable yang
+# sudah diset di sistem tetap diutamakan (override=False).
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_USER = os.getenv("DB_USER", "root")
