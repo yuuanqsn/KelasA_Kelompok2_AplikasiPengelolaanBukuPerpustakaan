@@ -15,58 +15,43 @@ class DatabaseManager:
 
     # ---------- koneksi ----------
     def koneksi(self) -> bool:
-        """Membuka koneksi ke database MySQL lalu menyiapkan tabel bila belum ada.
-
-        Database harus sudah dibuat terlebih dahulu (misalnya lewat panel
-        filess.io). Koneksi langsung diarahkan ke database tersebut tanpa
-        mencoba membuat database baru karena user filess.io tidak memiliki
-        izin tersebut. TLS/SSL diaktifkan karena filess.io mewajibkannya.
-        """
+        """Membuka koneksi ke server MySQL, lalu menyiapkan database & tabel bila belum ada."""
         try:
             self.__connection = mysql.connector.connect(
                 host=self.__host,
                 user=self.__user,
                 password=self.__password,
-                database=self.__database,
                 port=self.__port,
-                ssl_disabled=False,
-                charset="utf8mb4",
-                connection_timeout=10,
             )
             cursor = self.__connection.cursor()
-            try:
-                cursor.execute(
-                    """
-                    CREATE TABLE IF NOT EXISTS buku (
-                        kode_buku     VARCHAR(20)  PRIMARY KEY,
-                        judul         VARCHAR(150) NOT NULL,
-                        penulis       VARCHAR(100),
-                        penerbit      VARCHAR(100),
-                        tahun_terbit  INT
-                    )
-                    """
+            cursor.execute(f"CREATE DATABASE IF NOT EXISTS `{self.__database}`")
+            cursor.execute(f"USE `{self.__database}`")
+            cursor.execute(
+                """
+                CREATE TABLE IF NOT EXISTS buku (
+                    kode_buku     VARCHAR(20)  PRIMARY KEY,
+                    judul         VARCHAR(150) NOT NULL,
+                    penulis       VARCHAR(100),
+                    penerbit      VARCHAR(100),
+                    tahun_terbit  INT
                 )
-                cursor.execute(
-                    """
-                    CREATE TABLE IF NOT EXISTS data_log (
-                        id_log             INT AUTO_INCREMENT PRIMARY KEY,
-                        jenis_transaksi    ENUM('add', 'find', 'update', 'delete') NOT NULL,
-                        tanggal_transaksi  DATE NOT NULL,
-                        jam_transaksi      TIME NOT NULL
-                    )
-                    """
+                """
+            )
+            cursor.execute(
+                """
+                CREATE TABLE IF NOT EXISTS data_log (
+                    id_log             INT AUTO_INCREMENT PRIMARY KEY,
+                    jenis_transaksi    ENUM('add', 'find', 'update', 'delete') NOT NULL,
+                    tanggal_transaksi  DATE NOT NULL,
+                    jam_transaksi      TIME NOT NULL
                 )
-                self.__connection.commit()
-            finally:
-                cursor.close()
+                """
+            )
+            self.__connection.commit()
+            cursor.close()
             return True
         except Error as e:
             print(f"[X] Gagal terhubung ke database ({self.__host}): {e}")
-            if self.__connection is not None:
-                try:
-                    self.__connection.close()
-                except Error:
-                    pass
             self.__connection = None
             return False
 
@@ -171,5 +156,21 @@ class DatabaseManager:
             self.__connection.rollback()
             print(f"[!] Log gagal disimpan: {e}")
             return False
+        finally:
+            cursor.close()
+
+    def ambil_semua_log(self) -> list:
+        """Mengambil seluruh data log, urut dari transaksi terbaru."""
+        query = (
+            "SELECT id_log, jenis_transaksi, tanggal_transaksi, jam_transaksi "
+            "FROM data_log ORDER BY id_log DESC"
+        )
+        cursor = self.__connection.cursor()
+        try:
+            cursor.execute(query)
+            return cursor.fetchall()
+        except Error as e:
+            print(f"[X] Error database: {e}")
+            return []
         finally:
             cursor.close()
