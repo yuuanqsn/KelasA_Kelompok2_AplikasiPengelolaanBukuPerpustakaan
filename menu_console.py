@@ -43,6 +43,7 @@ class MenuConsole:
         print("2. Cari Data Buku")
         print("3. Hapus Data Buku")
         print("4. Perbarui Data Buku")
+        print("5. Lihat Data Log")
         print("0. Keluar")
         print("==============================================")
 
@@ -117,6 +118,20 @@ class MenuConsole:
         else:
             self.__tampilkan_pesan("[X] Data buku gagal diperbarui.")
 
+    def menu_lihat_log(self):
+        print("\n--- Data Log Transaksi ---")
+        daftar_log = self.__perpustakaan.lihat_log()
+        if not daftar_log:
+            self.__tampilkan_pesan("[!] Belum ada data log.")
+            return
+
+        print(f"{'ID':<6}{'Jenis':<10}{'Tanggal':<14}{'Jam':<10}")
+        print("-" * 40)
+        for id_log, jenis, tanggal, jam in daftar_log:
+            print(f"{id_log:<6}{jenis:<10}{str(tanggal):<14}{str(jam):<10}")
+        print("-" * 40)
+        print(f"Total: {len(daftar_log)} transaksi")
+
     def jalankan(self):
         while True:
             self.tampilkan_menu()
@@ -130,6 +145,8 @@ class MenuConsole:
                 self.menu_hapus()
             elif pilihan == "4":
                 self.menu_perbarui()
+            elif pilihan == "5":
+                self.menu_lihat_log()
             elif pilihan == "0":
                 print("\nTerima kasih telah menggunakan Aplikasi Perpustakaan.")
                 break
