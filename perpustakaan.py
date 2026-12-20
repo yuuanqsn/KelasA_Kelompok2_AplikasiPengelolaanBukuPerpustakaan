@@ -7,10 +7,14 @@ class Perpustakaan:
         self.__db= db
         self.__log= DataLog()
 
-    def __catat(self, jenis_transaksi: str):
+    def __catat(self, jenis_transaksi):
         """Mencatat setiap transaksi (add, find, update, delete) ke tabel data_log."""
         self.__log.catat_log(jenis_transaksi)
         self.__log.simpan_log(self.__db)
+
+    def lihat_log(self):
+        """Mengambil riwayat transaksi dari tabel data_log (tidak ikut dicatat sebagai log)."
+        return self.__db.ambil_semua_log()
         
     def cek_kode_buku(self,kode_buku):
         return self.__db.cek_kode_buku(kode_buku)
