@@ -13,7 +13,7 @@ class Perpustakaan:
         self.__log.simpan_log(self.__db)
 
     def lihat_log(self):
-        """Mengambil riwayat transaksi dari tabel data_log (tidak ikut dicatat sebagai log)."
+        """Mengambil riwayat transaksi dari tabel data_log (tidak ikut dicatat sebagai log)."""
         return self.__db.ambil_semua_log()
         
     def cek_kode_buku(self,kode_buku):
