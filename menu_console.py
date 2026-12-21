@@ -135,7 +135,7 @@ class MenuConsole:
     def jalankan(self):
         while True:
             self.tampilkan_menu()
-            pilihan = input("Pilih menu (0-4): ").strip()
+            pilihan = input("Pilih menu (0-5): ").strip()
 
             if pilihan == "1":
                 self.menu_tambah()
